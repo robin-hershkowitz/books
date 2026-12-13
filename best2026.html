@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best of 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #16151a;
+    --card: #1f1e25;
+    --text: #eceae4;
+    --muted: #a49f93;
+    --c1: #e0b04c; /* gold */
+    --c2: #d4707e; /* rose */
+    --c3: #6fae8f; /* sage */
+    --c4: #7d9bd1; /* periwinkle */
+    --c5: #c98f5e; /* copper */
+    --c6: #9d84c9; /* violet */
+    --c7: #5eb3b8; /* teal */
+    --c8: #c96a4e; /* brick */
+    --c9: #b8c95e; /* chartreuse */
+    --c10: #c95e8f; /* berry */
+    --c11: #8c8fa8; /* slate */
+
+    /* tag colors: one hue per tag, consistent across every card */
+    --t-series: #7d9bd1;
+    --t-five: #e0b04c;
+    --t-new: #6fae8f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  header {
+    max-width: 1100px;
+    margin: 0 auto 2.5rem;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: 0.01em;
+  }
+
+  .nav {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    margin-bottom: 1.1rem;
+  }
+
+  .nav:hover, .nav:focus-visible {
+    color: var(--text);
+    border-bottom-color: var(--muted);
+    outline: none;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+    list-style: none;
+  }
+
+  .series-note {
+    margin-top: 1.5rem;
+    max-width: 760px;
+    background: var(--card);
+    border-left: 4px solid var(--t-series);
+    border-radius: 6px;
+    padding: 1.1rem 1.35rem;
+    font-size: 0.92rem;
+  }
+
+  .series-note h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--t-series);
+    margin-bottom: 0.5rem;
+  }
+
+  .series-note p + p { margin-top: 0.6rem; }
+
+  .series-note em { font-style: italic; }
+
+  .shelf {
+    max-width: 1100px;
+    margin: 0 auto;
+    columns: 3 320px;
+    column-gap: 1.25rem;
+  }
+
+  .book {
+    background: var(--card);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 1.35rem 1.35rem 1.5rem;
+    margin-bottom: 1.25rem;
+    break-inside: avoid;
+  }
+
+  .book-top {
+    margin-bottom: 0.35rem;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .diamond {
+    width: 11px;
+    height: 11px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+  }
+
+  .book h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.25;
+  }
+
+  .author {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0.35rem 0 0.5rem;
+    padding-left: 1.4rem;
+  }
+
+  .pages {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding-left: 1.4rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .pages b {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .pages .stars {
+    color: var(--c1);
+  }
+
+  .genre {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 1rem;
+    list-style: none;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--tc);
+    background: color-mix(in srgb, var(--tc) 15%, transparent);
+    border-radius: 4px;
+    padding: 0.18rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  .t-series { --tc: var(--t-series); }
+  .t-five   { --tc: var(--t-five); }
+  .t-new    { --tc: var(--t-new); }
+
+  .summary {
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .summary + .summary { margin-top: 0.7rem; }
+
+  .series-line {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.8rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="nav" href="./index.html">&larr; All shelves</a>
+  <h1>Best of 2026</h1>
+  <ul class="legend">
+    <li class="tag t-new">published in 2026</li>
+    <li class="tag t-series">part of a series</li>
+  </ul>
+
+</header>
+
+<main class="shelf">
+
+  <article class="book" style="--accent: var(--c1)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Yesteryear</h2></div>
+        <p class="author">Caro Claire Burke</p>
+        <p class="pages"><b>391</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Literary Thriller</span>
+    <ul class="tags">
+        <li class="tag t-new">published in 2026</li>
+    </ul>
+    <p class="summary">Natalie Heller Mills has millions of followers, six children, and a ranch that looks perfect on camera. Then she wakes up on the same land in 1855, chopping firewood and scrubbing laundry until her hands bleed, and can't tell whether she's on a reality show, in the past, or failing some kind of test. It starts very funny and gets very frightening, and the narrator alone is worth reading it for.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c2)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Strange Buildings</h2></div>
+        <p class="author">Uketsu, trans. Jim Rion</p>
+        <p class="pages"><b>382</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Horror Mystery</span>
+    <ul class="tags">
+      </ul>
+    <p class="summary">A set of unrelated-looking buildings, each with something off about its layout, turns out to be connected by one buried crime. Uketsu, the masked Japanese author, builds his mysteries out of floor plans and diagrams, and the dread comes from working out what a room is really for before the narrator says it out loud.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c3)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Country People</h2></div>
+        <p class="author">Daniel Mason</p>
+        <p class="pages"><b>306</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Literary Comedy</span>
+    <ul class="tags">
+        <li class="tag t-new">published in 2026</li>
+    </ul>
+    <p class="summary">Miles Krzelewski's PhD on Russian folktales is twelve years overdue, and he owns a truffle-hunting dog in a place with no truffles. When his wife takes a visiting post in Vermont, the family moves for a year, and Miles throws himself into everything except the dissertation: a kids' cross-country ski league, an elementary school <em>Midsummer Night's Dream</em>, and local lore. A big-hearted, loose-limbed novel about marriage, parenting and stories.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c4)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>A Psalm for the Wild-Built</h2></div>
+        <p class="author">Becky Chambers &middot; Monk &amp; Robot #1</p>
+        <p class="pages"><b>147</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Cozy Science Fiction</span>
+    <ul class="tags">
+      </ul>
+    <p class="summary">Centuries after the robots walked away from human society, a restless tea monk named Dex leaves the city to travel the countryside and ends up face to face with one. Mosscap has come back with a single question: what do people need? Neither of them knows the answer. Short, gentle and quietly profound.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c7)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Remarkably Bright Creatures</h2></div>
+        <p class="author">Shelby Van Pelt</p>
+        <p class="pages"><b>360</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Literary Fiction</span>
+    <ul class="tags">
+      </ul>
+    <p class="summary">Tova cleans the aquarium at night because her husband is dead, her son disappeared from a boat thirty years ago, and the work keeps her going. Marcellus, a giant Pacific octopus with a low opinion of people and about a year left to live, has figured out what happened to the boy. The hard part is telling her.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c10)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Vampires at Sea</h2></div>
+        <p class="author">Lindsay Merbaum</p>
+        <p class="pages"><b>168</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Horror Comedy</span>
+    <ul class="tags"></ul>
+    <p class="summary">Rebekah and Hugh have been together for centuries, and they feed on feelings rather than blood. Their vacation is a queer cruise on the Black Sea, where a magnetic stranger catches Hugh's attention and puts the relationship under real strain. A campy, horny, very funny novella about jealousy and appetite.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c6)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>The Unselected Journals of Emma M. Lion</h2></div>
+        <p class="author">Beth Brower &middot; Vols. 1&ndash;3</p>
+        <p class="pages"><b>3</b> volumes &middot; <b>472</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Historical Comedy</span>
+    <ul class="tags">
+      <li class="tag t-series">part of a series</li>
+    </ul>
+    <p class="summary">It's 1883, and Emma M. Lion has come back to her London neighborhood of St. Crispian's, determined to live a quiet, studious life. Her eccentric cousin Archibald, her formidable Aunt Eugenia and a street full of oddballs have other plans, and she records every indignity in her journal. Witty in the Austen and Wodehouse vein, with real feeling underneath the jokes.</p>
+    <p class="series-line">Part of an ongoing series. I read Vols. 1 through 3 this year, and each picks up where the last left off, so start with Vol. 1.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c11)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Exit Party</h2></div>
+        <p class="author">Emily St. John Mandel</p>
+        <p class="pages"><b>301</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Speculative Fiction</span>
+    <ul class="tags">
+      <li class="tag t-new">published in 2026</li>
+    </ul>
+    <p class="summary">It's 2031 and the United States has broken apart. In Los Angeles, a party to celebrate the end of curfew goes wrong in impossible ways: a guest meets someone who seems to be her double, and the host disappears into thin air. Ari spends the rest of the book unraveling that night, in a story that reaches from walled cities to a moon colony and ties back into Mandel's other novels.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c8)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>A Good Person</h2></div>
+        <p class="author">Kirsten King</p>
+        <p class="pages"><b>291</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Dark Comedy / Thriller</span>
+    <ul class="tags">
+      <li class="tag t-new">published in 2026</li>
+    </ul>
+    <p class="summary">Lillian puts a drunken hex on the man who's been stringing her along, and the next day he turns up dead. Now she needs to clear her name and claim her rightful role as the grieving girlfriend, and her narration gets less trustworthy with every chapter. Acidic, unhinged and laugh-out-loud funny.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c9)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Public Access Afterworld</h2></div>
+        <p class="author">Jane Schoenbrun</p>
+        <p class="pages"><b>596</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Horror / Literary</span>
+    <ul class="tags">
+      <li class="tag t-new">published in 2026</li>
+    </ul>
+    <p class="summary">In 2009, a teenage outsider named David picks up a strange signal hidden in analog TV static, the doorway to a world that he and his friend Erin will spend the book trying to reach. The whole thing is told like a TV show narrated after lights-out in a juvenile detention center. The first novel from the director of <em>I Saw the TV Glow</em>: huge, strange, funny, and a story of trans self-discovery.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c5)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>The Demon Lover</h2></div>
+        <p class="author">Victoria Holt</p>
+        <p class="pages"><b>305</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Gothic Romance</span>
+    <ul class="tags"></ul>
+    <p class="summary">In the 1860s, a celebrated English miniaturist is going blind, so his daughter Kate goes with him to a Normandy chateau and secretly paints the portrait he's been commissioned for. The client is a baron with a sinister reputation, and Kate's small deception turns into something far more dangerous. Classic Holt, and one of her darkest.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c2)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>Rabid</h2></div>
+        <p class="author">Bill Wasik &amp; Monica Murphy</p>
+        <p class="pages"><b>275</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Nonfiction / History</span>
+    <ul class="tags"></ul>
+    <p class="summary">A cultural history of rabies, the near-perfectly fatal virus that passes from animal to human through a bite. It follows the disease from ancient medicine through Pasteur's vaccine, and through the vampires, werewolves and zombies it helped inspire. Horrifying and fascinating in equal measure.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c3)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>The Ruins</h2></div>
+        <p class="author">Scott Smith</p>
+        <p class="pages"><b>319</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Horror</span>
+    <ul class="tags"></ul>
+    <p class="summary">Four American tourists in Mexico follow a German they met on the beach to a Mayan ruin that isn't on any map, and the villagers at the treeline won't let them come back down. The thing on the hill is a plant. Relentless, physical and almost completely without hope.</p>
+  </article>
+
+  <article class="book" style="--accent: var(--c4)">
+    <div class="book-top">
+      <div>
+        <div class="title-row"><span class="diamond"></span><h2>On the Calculation of Volume</h2></div>
+        <p class="author">Solvej Balle &middot; Vols. I, II &amp; IV</p>
+        <p class="pages"><b>3</b> volumes &middot; <b>517</b> pages</p>
+      </div>
+    </div>
+    <span class="genre">Literary / Speculative</span>
+    <ul class="tags">
+      <li class="tag t-series">part of a series</li>
+    </ul>
+    <p class="summary">Tara Selter wakes up every morning to the same November 18th, and she is the only one who notices. Across the volumes she moves from trying to break the loop to trying to live inside it, keeping records, traveling, and wondering what a life is when nothing carries over. Quiet, precise and strangely gripping.</p>
+    <p class="series-line">Part of a seven-volume novel being translated into English one volume at a time. I read Volumes I, II and IV this year. It only works in order, so start with Volume I.</p>
+  </article>
+
+</main>
+
+</body>
+</html>
